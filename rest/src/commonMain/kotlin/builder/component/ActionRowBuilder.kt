@@ -55,8 +55,25 @@ public class ActionRowBuilder : ContainerComponentBuilder {
     }
 
     /**
+     * Creates and adds an overflow menu configured by the [builder].
+     * An ActionRow with an overflow menu cannot have any select menus,
+     * but it may have other buttons.
+     */
+    public inline fun overflowMenu(
+        builder: OverflowMenuBuilder.() -> Unit = {},
+    ) {
+        contract {
+            callsInPlace(builder, InvocationKind.EXACTLY_ONCE)
+        }
+
+        components.add(
+            OverflowMenuBuilder().apply(builder)
+        )
+    }
+
+    /**
      * Creates and adds a string select menu with the [customId] and configured by the [builder].
-     * An ActionRow with a select menu cannot have any other select menus or buttons.
+     * An ActionRow with a select menu cannot have any other menus or buttons.
      */
     public inline fun stringSelect(customId: String, builder: StringSelectBuilder.() -> Unit) {
         contract {
@@ -68,7 +85,7 @@ public class ActionRowBuilder : ContainerComponentBuilder {
 
     /**
      * Creates and adds a user select menu with the [customId] and configured by the [builder].
-     * An ActionRow with a select menu cannot have any other select menus or buttons.
+     * An ActionRow with a select menu cannot have any other menus or buttons.
      */
     public inline fun userSelect(customId: String, builder: UserSelectBuilder.() -> Unit = {}) {
         contract {
@@ -80,7 +97,7 @@ public class ActionRowBuilder : ContainerComponentBuilder {
 
     /**
      * Creates and adds a role select menu with the [customId] and configured by the [builder].
-     * An ActionRow with a select menu cannot have any other select menus or buttons.
+     * An ActionRow with a select menu cannot have any other menus or buttons.
      */
     public inline fun roleSelect(customId: String, builder: RoleSelectBuilder.() -> Unit = {}) {
         contract {
@@ -92,7 +109,7 @@ public class ActionRowBuilder : ContainerComponentBuilder {
 
     /**
      * Creates and adds a mentionable select menu with the [customId] and configured by the [builder].
-     * An ActionRow with a select menu cannot have any other select menus or buttons.
+     * An ActionRow with a select menu cannot have any other menus or buttons.
      */
     public inline fun mentionableSelect(customId: String, builder: MentionableSelectBuilder.() -> Unit = {}) {
         contract {
@@ -104,7 +121,7 @@ public class ActionRowBuilder : ContainerComponentBuilder {
 
     /**
      * Creates and adds a channel select menu with the [customId] and configured by the [builder].
-     * An ActionRow with a select menu cannot have any other select menus or buttons.
+     * An ActionRow with a select menu cannot have any other menus or buttons.
      */
     public inline fun channelSelect(customId: String, builder: ChannelSelectBuilder.() -> Unit = {}) {
         contract {

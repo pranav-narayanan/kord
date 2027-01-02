@@ -21,11 +21,13 @@ import dev.kord.core.entity.channel.MessageChannel
 import dev.kord.core.entity.channel.TopGuildMessageChannel
 import dev.kord.core.entity.component.ActionRowComponent
 import dev.kord.core.entity.component.ButtonComponent
+import dev.kord.core.entity.component.OverflowMenuComponent
 import dev.kord.core.entity.component.SelectMenuComponent
 import dev.kord.core.entity.interaction.ActionInteraction
 import dev.kord.core.entity.interaction.followup.FollowupMessage
 import dev.kord.core.exception.EntityNotFoundException
 import dev.kord.core.getButtonsInMessageComponent
+import dev.kord.core.getOverflowMenusInMessageComponent
 import dev.kord.core.hash
 import dev.kord.core.supplier.EntitySupplier
 import dev.kord.core.supplier.EntitySupplyStrategy
@@ -363,6 +365,17 @@ public class Message(
             val list = mutableListOf<ButtonComponent>()
             for (component in data.components.orEmpty()) {
                 getButtonsInMessageComponent(component, list)
+            }
+
+            return list
+        }
+
+    /** The [OverflowMenuComponent]s within this message. */
+    public val overflowMenus: List<OverflowMenuComponent>
+        get() {
+            val list = mutableListOf<OverflowMenuComponent>()
+            for (component in data.components.orEmpty()) {
+                getOverflowMenusInMessageComponent(component, list)
             }
 
             return list

@@ -11,6 +11,7 @@ import dev.kord.core.entity.channel.thread.ThreadChannel
 import dev.kord.core.entity.component.ButtonComponent
 import dev.kord.core.entity.component.ChannelSelectComponent
 import dev.kord.core.entity.component.MentionableSelectComponent
+import dev.kord.core.entity.component.OverflowMenuComponent
 import dev.kord.core.entity.component.RoleSelectComponent
 import dev.kord.core.entity.component.SelectMenuComponent
 import dev.kord.core.entity.component.StringSelectComponent
@@ -491,7 +492,7 @@ internal fun actionRowChildComponentToSelectMenu(component: ComponentData): Sele
 
 /**
  * Takes a [ComponentData] object from a message and appends to [outputList] all the buttons in that component
- * (including itself if applicable). Resolves recursively for Container components.
+ * Resolves recursively for Container components.
  */
 internal fun getButtonsInMessageComponent(
     component: ComponentData,
@@ -509,5 +510,30 @@ internal fun getButtonsInMessageComponent(
         // Accessory is required in section
         val accessory = (component as ChatComponentData).accessory.value!!
         if (accessory.type == ComponentType.Button) outputList.add(ButtonComponent(accessory))
+    }
+}
+
+/**
+ * Takes a [ComponentData] object from a message and appends to [outputList] all
+ * the overflow menus in that component. Resolves recursively for Container components.
+ */
+internal fun getOverflowMenusInMessageComponent(
+    component: ComponentData,
+    outputList: MutableList<OverflowMenuComponent>
+) {
+    if (component.type == ComponentType.Container) {
+        for (innerComponent in component.components.orEmpty()) {
+            getOverflowMenusInMessageComponent(innerComponent, outputList)
+        }
+    } else if (component.type == ComponentType.ActionRow) {
+        outputList.addAll(component.components.orEmpty().mapNotNull {
+            if (it.type == ComponentType.OverflowMenu)
+                OverflowMenuComponent(it as ChatComponentData) else null
+        })
+    } else if (component.type == ComponentType.Section) {
+        // Accessory is required in section
+        val accessory = (component as ChatComponentData).accessory.value!!
+        if (accessory.type == ComponentType.OverflowMenu)
+            outputList.add(OverflowMenuComponent(accessory))
     }
 }

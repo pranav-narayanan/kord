@@ -13,14 +13,16 @@ public sealed interface ComponentBuilder {
 }
 
 @KordDsl
-public sealed class ActionRowComponentBuilder : ContainerComponentBuilder {
-
+public sealed class DisableableComponentBuilder : MessageComponentBuilder {
     protected var _disabled: OptionalBoolean = OptionalBoolean.Missing
         private set
 
     /** Whether the component is disabled. Defaults to `false`. */
     public var disabled: Boolean? by ::_disabled.delegate()
 }
+
+@KordDsl
+public sealed interface ActionRowComponentBuilder : ContainerComponentBuilder
 
 @KordDsl
 public sealed interface MessageComponentBuilder : ComponentBuilder

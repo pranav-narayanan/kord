@@ -58,5 +58,7 @@ public fun Component(data: ComponentData): Component = when (data.type) {
     ComponentType.RadioGroup -> RadioGroupComponent(data as ChatComponentData)
     ComponentType.CheckboxGroup -> CheckboxGroupComponent(data as SelectComponentData)
     ComponentType.Checkbox -> CheckboxComponent(data as CheckboxComponentData)
+    ComponentType.OverflowMenu -> OverflowMenuComponent(data as ChatComponentData)
+    ComponentType.MenuActionItem -> MenuActionItemComponent(data as ChatComponentData)
     is ComponentType.Unknown -> UnknownComponent(data)
 }

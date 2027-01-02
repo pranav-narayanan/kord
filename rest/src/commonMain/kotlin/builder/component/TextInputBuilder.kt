@@ -22,7 +22,7 @@ public class TextInputBuilder(
     public var customId: String,
     @Deprecated("Deprecated in favor of `label` and `description` on the **Label** component.", level = DeprecationLevel.WARNING)
     public var label: String? = null,
-) : ActionRowComponentBuilder() {
+) : ActionRowComponentBuilder {
     /**
      * The range of lengths that can be accepted. Accepts any range between [0,4000].
      */

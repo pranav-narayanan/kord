@@ -26,7 +26,7 @@ public class ButtonComponent(override val data: ChatComponentData) : AccessoryCo
      * The style of this button, [ButtonStyle.Link] buttons will always have a [url], [ButtonStyle.Premium] buttons will
      * always have an [skuId].
      */
-    public val style: ButtonStyle get() = data.style.value!!
+    public val style: ButtonStyle get() = ButtonStyle.from(data.style.value!!)
 
     /**
      * The text that appears on the button, if present.
@@ -37,16 +37,7 @@ public class ButtonComponent(override val data: ChatComponentData) : AccessoryCo
      * The emoji that appears on the button, if present.
      */
     public val emoji: ReactionEmoji?
-        get() = with(data.emoji.value) {
-            if (this == null) return@with null
-
-            when (id) {
-                null -> ReactionEmoji.Unicode(name!!)
-                else -> ReactionEmoji.Custom(
-                    id!!, name ?: "", animated.value!!
-                )
-            }
-        }
+        get() = data.emoji.value?.run { ReactionEmoji.from(this) }
 
     /**
      * The custom identifier for any [ComponentInteractions][ButtonInteraction] this button will trigger. Present if

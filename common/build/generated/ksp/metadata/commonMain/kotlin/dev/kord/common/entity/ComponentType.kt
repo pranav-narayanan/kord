@@ -139,6 +139,16 @@ public sealed class ComponentType(
      */
     public object Checkbox : ComponentType(23)
 
+    /**
+     * Button object which opens a menu of actions
+     */
+    public object OverflowMenu : ComponentType(25)
+
+    /**
+     * Button object representing an action in an overflow menu
+     */
+    public object MenuActionItem : ComponentType(26)
+
     internal object Serializer : KSerializer<ComponentType> {
         override val descriptor: SerialDescriptor =
                 PrimitiveSerialDescriptor("dev.kord.common.entity.ComponentType", PrimitiveKind.INT)
@@ -176,6 +186,8 @@ public sealed class ComponentType(
                 RadioGroup,
                 CheckboxGroup,
                 Checkbox,
+                OverflowMenu,
+                MenuActionItem,
             )
         }
 
@@ -203,6 +215,8 @@ public sealed class ComponentType(
             21 -> RadioGroup
             22 -> CheckboxGroup
             23 -> Checkbox
+            25 -> OverflowMenu
+            26 -> MenuActionItem
             else -> Unknown(value)
         }
     }

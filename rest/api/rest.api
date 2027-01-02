@@ -1097,6 +1097,8 @@ public final class dev/kord/rest/builder/component/AccessoryHolderKt {
 	public static synthetic fun interactionButtonAccessory$default (Ldev/kord/rest/builder/component/AccessoryHolder;Ldev/kord/common/entity/ButtonStyle;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public static final fun linkButtonAccessory (Ldev/kord/rest/builder/component/AccessoryHolder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public static synthetic fun linkButtonAccessory$default (Ldev/kord/rest/builder/component/AccessoryHolder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static final fun overflowMenuAccessory (Ldev/kord/rest/builder/component/AccessoryHolder;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun overflowMenuAccessory$default (Ldev/kord/rest/builder/component/AccessoryHolder;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 }
 
 public final class dev/kord/rest/builder/component/ActionRowBuilder : dev/kord/rest/builder/component/ContainerComponentBuilder {
@@ -1110,6 +1112,8 @@ public final class dev/kord/rest/builder/component/ActionRowBuilder : dev/kord/r
 	public final fun linkButton (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public final fun mentionableSelect (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
 	public static synthetic fun mentionableSelect$default (Ldev/kord/rest/builder/component/ActionRowBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun overflowMenu (Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun overflowMenu$default (Ldev/kord/rest/builder/component/ActionRowBuilder;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public final fun premiumButton (Ldev/kord/common/entity/Snowflake;Lkotlin/jvm/functions/Function1;)V
 	public static synthetic fun premiumButton$default (Ldev/kord/rest/builder/component/ActionRowBuilder;Ldev/kord/common/entity/Snowflake;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public final fun roleSelect (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
@@ -1121,12 +1125,10 @@ public final class dev/kord/rest/builder/component/ActionRowBuilder : dev/kord/r
 	public static synthetic fun userSelect$default (Ldev/kord/rest/builder/component/ActionRowBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 }
 
-public abstract class dev/kord/rest/builder/component/ActionRowComponentBuilder : dev/kord/rest/builder/component/ContainerComponentBuilder {
-	public final fun getDisabled ()Ljava/lang/Boolean;
-	public final fun setDisabled (Ljava/lang/Boolean;)V
+public abstract interface class dev/kord/rest/builder/component/ActionRowComponentBuilder : dev/kord/rest/builder/component/ContainerComponentBuilder {
 }
 
-public abstract class dev/kord/rest/builder/component/ButtonBuilder : dev/kord/rest/builder/component/ActionRowComponentBuilder, dev/kord/rest/builder/component/AccessoryComponentBuilder {
+public abstract class dev/kord/rest/builder/component/ButtonBuilder : dev/kord/rest/builder/component/DisableableComponentBuilder, dev/kord/rest/builder/component/AccessoryComponentBuilder, dev/kord/rest/builder/component/ActionRowComponentBuilder {
 	public abstract fun build ()Ldev/kord/common/entity/DiscordChatComponent;
 	public synthetic fun build ()Ldev/kord/common/entity/DiscordComponent;
 	public final fun getEmoji ()Ldev/kord/common/entity/DiscordPartialEmoji;
@@ -1224,6 +1226,11 @@ public final class dev/kord/rest/builder/component/ContainerBuilder : dev/kord/r
 public abstract interface class dev/kord/rest/builder/component/ContainerComponentBuilder : dev/kord/rest/builder/component/MessageComponentBuilder {
 }
 
+public abstract class dev/kord/rest/builder/component/DisableableComponentBuilder : dev/kord/rest/builder/component/MessageComponentBuilder {
+	public final fun getDisabled ()Ljava/lang/Boolean;
+	public final fun setDisabled (Ljava/lang/Boolean;)V
+}
+
 public final class dev/kord/rest/builder/component/FileBuilder : dev/kord/rest/builder/component/ContainerComponentBuilder {
 	public fun <init> ()V
 	public fun build ()Ldev/kord/common/entity/DiscordComponent;
@@ -1292,10 +1299,59 @@ public final class dev/kord/rest/builder/component/MentionableSelectBuilder : de
 	public final fun getDefaultUsers ()Ljava/util/List;
 }
 
+public abstract class dev/kord/rest/builder/component/MenuActionItemBuilder : dev/kord/rest/builder/component/DisableableComponentBuilder {
+	public abstract fun build ()Ldev/kord/common/entity/DiscordChatComponent;
+	public synthetic fun build ()Ldev/kord/common/entity/DiscordComponent;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getEmoji ()Ldev/kord/common/entity/DiscordPartialEmoji;
+	public final fun setDescription (Ljava/lang/String;)V
+	public final fun setEmoji (Ldev/kord/common/entity/DiscordPartialEmoji;)V
+}
+
+public final class dev/kord/rest/builder/component/MenuActionItemBuilder$InteractionItemBuilder : dev/kord/rest/builder/component/MenuActionItemBuilder {
+	public fun <init> (Ldev/kord/common/entity/MenuActionItemStyle;Ljava/lang/String;Ljava/lang/String;)V
+	public fun build ()Ldev/kord/common/entity/DiscordChatComponent;
+	public synthetic fun build ()Ldev/kord/common/entity/DiscordComponent;
+	public final fun getCustomId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getStyle ()Ldev/kord/common/entity/MenuActionItemStyle;
+	public final fun setCustomId (Ljava/lang/String;)V
+	public final fun setLabel (Ljava/lang/String;)V
+	public final fun setStyle (Ldev/kord/common/entity/MenuActionItemStyle;)V
+}
+
+public final class dev/kord/rest/builder/component/MenuActionItemBuilder$LinkItemBuilder : dev/kord/rest/builder/component/MenuActionItemBuilder {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun build ()Ldev/kord/common/entity/DiscordChatComponent;
+	public synthetic fun build ()Ldev/kord/common/entity/DiscordComponent;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun setLabel (Ljava/lang/String;)V
+	public final fun setUrl (Ljava/lang/String;)V
+}
+
 public abstract interface class dev/kord/rest/builder/component/MessageComponentBuilder : dev/kord/rest/builder/component/ComponentBuilder {
 }
 
-public final class dev/kord/rest/builder/component/PremiumButtonBuilder : dev/kord/rest/builder/component/ActionRowComponentBuilder {
+public final class dev/kord/rest/builder/component/OverflowMenuBuilder : dev/kord/rest/builder/component/AccessoryComponentBuilder, dev/kord/rest/builder/component/ActionRowComponentBuilder {
+	public fun <init> ()V
+	public fun build ()Ldev/kord/common/entity/DiscordComponent;
+	public final fun getGroups ()Ljava/util/List;
+	public final fun group (Lkotlin/jvm/functions/Function1;)V
+	public final fun setGroups (Ljava/util/List;)V
+}
+
+public final class dev/kord/rest/builder/component/OverflowMenuGroupBuilder {
+	public fun <init> ()V
+	public final fun build ()Ldev/kord/common/entity/DiscordOverflowMenuGroup;
+	public final fun getComponents ()Ljava/util/List;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun interactionItem (Ldev/kord/common/entity/MenuActionItemStyle;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public final fun linkItem (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public final fun setLabel (Ljava/lang/String;)V
+}
+
+public final class dev/kord/rest/builder/component/PremiumButtonBuilder : dev/kord/rest/builder/component/DisableableComponentBuilder, dev/kord/rest/builder/component/ActionRowComponentBuilder {
 	public fun <init> (Ldev/kord/common/entity/Snowflake;)V
 	public fun build ()Ldev/kord/common/entity/DiscordChatComponent;
 	public synthetic fun build ()Ldev/kord/common/entity/DiscordComponent;
@@ -1329,7 +1385,7 @@ public final class dev/kord/rest/builder/component/SectionBuilder : dev/kord/res
 	public final fun thumbnailAccessory (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class dev/kord/rest/builder/component/SelectMenuBuilder : dev/kord/rest/builder/component/ActionRowComponentBuilder {
+public abstract class dev/kord/rest/builder/component/SelectMenuBuilder : dev/kord/rest/builder/component/DisableableComponentBuilder, dev/kord/rest/builder/component/ActionRowComponentBuilder {
 	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun build ()Ldev/kord/common/entity/DiscordChatComponent;
 	public synthetic fun build ()Ldev/kord/common/entity/DiscordComponent;

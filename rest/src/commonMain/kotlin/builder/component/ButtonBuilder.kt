@@ -5,11 +5,13 @@ package dev.kord.rest.builder.component
 import dev.kord.common.annotation.KordDsl
 import dev.kord.common.entity.*
 import dev.kord.common.entity.optional.Optional
+import dev.kord.common.entity.optional.OptionalInt
 import dev.kord.common.entity.optional.delegate.delegate
 import dev.kord.common.entity.optional.optionalSnowflake
 
 @KordDsl
-public sealed class ButtonBuilder : AccessoryComponentBuilder, ActionRowComponentBuilder() {
+public sealed class ButtonBuilder
+    : AccessoryComponentBuilder, ActionRowComponentBuilder, DisableableComponentBuilder() {
 
     protected var _label: Optional<String> = Optional.Missing()
         private set
@@ -44,7 +46,7 @@ public sealed class ButtonBuilder : AccessoryComponentBuilder, ActionRowComponen
     ) : ButtonBuilder() {
         override fun build(): DiscordChatComponent = DiscordChatComponent(
             ComponentType.Button,
-            Optional(style),
+            OptionalInt.Value(style.value),
             _label,
             _emoji,
             Optional(customId),
@@ -64,7 +66,7 @@ public sealed class ButtonBuilder : AccessoryComponentBuilder, ActionRowComponen
     ) : ButtonBuilder() {
         override fun build(): DiscordChatComponent = DiscordChatComponent(
             ComponentType.Button,
-            Optional(ButtonStyle.Link),
+            OptionalInt.Value(ButtonStyle.Link.value),
             _label,
             _emoji,
             Optional.Missing(),
@@ -83,10 +85,10 @@ public sealed class ButtonBuilder : AccessoryComponentBuilder, ActionRowComponen
 @KordDsl
 public class PremiumButtonBuilder(
     public var skuId: Snowflake,
-) : ActionRowComponentBuilder() {
+) : ActionRowComponentBuilder, DisableableComponentBuilder() {
     override fun build(): DiscordChatComponent = DiscordChatComponent(
         type = ComponentType.Button,
-        style = Optional(ButtonStyle.Premium),
+        style = OptionalInt.Value(ButtonStyle.Premium.value),
         skuId = skuId.optionalSnowflake(),
         disabled = _disabled,
     )

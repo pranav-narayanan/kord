@@ -45,3 +45,15 @@ public inline fun AccessoryHolder.linkButtonAccessory(url: String, builder: Butt
 
     accessory = ButtonBuilder.LinkButtonBuilder(url).apply(builder)
 }
+
+/**
+ * Adds an overflow menu as an accessory to this section.
+ * This is mutually exclusive with other accessory components.
+ */
+public inline fun AccessoryHolder.overflowMenuAccessory(builder: OverflowMenuBuilder.() -> Unit = {}) {
+    contract {
+        callsInPlace(builder, InvocationKind.EXACTLY_ONCE)
+    }
+
+    accessory = OverflowMenuBuilder().apply(builder)
+}

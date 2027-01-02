@@ -18,7 +18,8 @@ import kotlin.contracts.contract
  * @param customId The identifier for the menu, max 100 characters.
  */
 @KordDsl
-public sealed class SelectMenuBuilder(public var customId: String) : ActionRowComponentBuilder() {
+public sealed class SelectMenuBuilder(public var customId: String)
+    : ActionRowComponentBuilder, DisableableComponentBuilder() {
 
     /**
      * The range of values that can be accepted. Accepts any range between [0,25].

@@ -29,6 +29,11 @@ public sealed interface SelectMenuInteractionCreateEvent : ComponentInteractionC
     override val interaction: SelectMenuInteraction
 }
 
+/** An [Event] that fires when a [MenuActionInteraction] is created. */
+public sealed interface MenuActionInteractionCreateEvent : ComponentInteractionCreateEvent {
+    override val interaction: MenuActionInteraction
+}
+
 /** An [Event] that fires when a [GuildButtonInteraction] is created. */
 public class GuildButtonInteractionCreateEvent(
     override val interaction: GuildButtonInteraction,
@@ -60,3 +65,19 @@ public class GlobalSelectMenuInteractionCreateEvent(
     override val shard: Int,
     override val customContext: Any?,
 ) : SelectMenuInteractionCreateEvent, GlobalComponentInteractionCreateEvent
+
+/** An [Event] that fires when a [GuildMenuActionInteraction] is created. */
+public class GuildMenuActionInteractionCreateEvent(
+    override val interaction: GuildMenuActionInteraction,
+    override val kord: Kord,
+    override val shard: Int,
+    override val customContext: Any?,
+) : MenuActionInteractionCreateEvent, GuildComponentInteractionCreateEvent
+
+/** An [Event] that fires when a [GlobalSelectMenuInteraction] is created. */
+public class GlobalMenuActionInteractionCreateEvent(
+    override val interaction: GlobalMenuActionInteraction,
+    override val kord: Kord,
+    override val shard: Int,
+    override val customContext: Any?,
+) : MenuActionInteractionCreateEvent, GlobalComponentInteractionCreateEvent

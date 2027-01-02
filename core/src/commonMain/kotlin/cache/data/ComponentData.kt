@@ -1,7 +1,6 @@
 package dev.kord.core.cache.data
 
 import dev.kord.common.Color
-import dev.kord.common.entity.ButtonStyle
 import dev.kord.common.entity.ChannelType
 import dev.kord.common.entity.ComponentType
 import dev.kord.common.entity.DiscordChatComponent
@@ -84,7 +83,8 @@ public sealed class ComponentData {
                     file = file,
                     accentColor = accentColor,
                     name = name,
-                    size = size
+                    size = size,
+                    groups = groups.mapList { OverflowMenuGroupData.from(it) },
                 )
             }
 
@@ -185,7 +185,7 @@ public sealed class ComponentData {
 @Serializable
 public data class ChatComponentData(
     override val type: ComponentType,
-    val style: Optional<ButtonStyle> = Optional.Missing(),
+    val style: OptionalInt = OptionalInt.Missing,
     override val label: Optional<String> = Optional.Missing(),
     //TODO: turn this emoji into a EmojiData, it's lacking the guild id
     override val emoji: Optional<DiscordPartialEmoji> = Optional.Missing(),
@@ -216,6 +216,7 @@ public data class ChatComponentData(
     val accentColor: Optional<Color?> = Optional.Missing(),
     val name: Optional<String> = Optional.Missing(),
     val size: OptionalInt = OptionalInt.Missing,
+    val groups: Optional<List<OverflowMenuGroupData>> = Optional.Missing(),
 ) : ComponentData()
 
 @Serializable

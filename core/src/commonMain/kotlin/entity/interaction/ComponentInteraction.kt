@@ -80,6 +80,10 @@ public fun ComponentInteraction(
             inGuild -> GuildSelectMenuInteraction(data, kord, supplier)
             else -> GlobalSelectMenuInteraction(data, kord, supplier)
         }
+        ComponentType.MenuActionItem -> when {
+            inGuild -> GuildMenuActionInteraction(data, kord, supplier)
+            else -> GlobalMenuActionInteraction(data, kord, supplier)
+        }
         ComponentType.TextInput -> throwNoInteractions()
         ComponentType.Container -> throwNoInteractions()
         ComponentType.File -> throwNoInteractions()
@@ -94,6 +98,7 @@ public fun ComponentInteraction(
         ComponentType.Checkbox -> throwNoInteractions()
         ComponentType.CheckboxGroup -> throwNoInteractions()
         ComponentType.RadioGroup -> throwNoInteractions()
+        ComponentType.OverflowMenu -> throwNoInteractions()
         is ComponentType.Unknown -> error("Unknown component type: ${type.value}")
         null -> error("Component type was null")
     }

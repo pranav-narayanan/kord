@@ -1,6 +1,8 @@
 package dev.kord.core.entity
 
+import dev.kord.common.entity.DiscordPartialEmoji
 import dev.kord.common.entity.Snowflake
+import dev.kord.common.entity.optional.value
 import dev.kord.core.cache.data.RemovedReactionData
 
 public sealed class ReactionEmoji {
@@ -43,6 +45,15 @@ public sealed class ReactionEmoji {
         public fun from(guildEmoji: RemovedReactionData): ReactionEmoji = when (guildEmoji.id) {
             null -> Unicode(guildEmoji.name!!)
             else -> Custom(guildEmoji.id, guildEmoji.name!!, false)
+        }
+
+        public fun from(
+            discordPartialEmoji: DiscordPartialEmoji
+        ): ReactionEmoji = with(discordPartialEmoji) {
+            when (id) {
+                null -> Unicode(name!!)
+                else -> Custom(id!!, name ?: "", animated.value!!)
+            }
         }
     }
 }

@@ -23,6 +23,8 @@
         Entry("RadioGroup", intValue = 21, kDoc = "Single-Choice set of options"),
         Entry("CheckboxGroup", intValue = 22, kDoc = "Multi-selectable group of checkboxes"),
         Entry("Checkbox", intValue = 23, kDoc = "Single checkbox for yes/no choice"),
+        Entry("OverflowMenu", intValue = 25, kDoc = "Button object which opens a menu of actions"),
+        Entry("MenuActionItem", intValue = 26, kDoc = "Button object representing an action in an overflow menu"),
     ],
 )
 
@@ -70,6 +72,17 @@
         Entry("Medium", intValue = 3),
         Entry("Small", intValue = 4),
     ]
+)
+
+@file:Generate(
+    INT_KORD_ENUM, name = "MenuActionItemStyle",
+    kDoc = "Style of a [menu·action·item][dev.kord.common.entity.ComponentType.MenuActionItem].",
+    docUrl = "https://docs.discord.com/developers/components/reference#menu-action-item-menu-action-item-styles",
+    entries = [
+        Entry("Default", intValue = 1, kDoc = "Plain white text."),
+        Entry("Danger", intValue = 2, kDoc = "Red text."),
+        Entry("Link", intValue = 3, kDoc = "Navigates to a URL."),
+    ],
 )
 
 package dev.kord.common.entity
@@ -180,9 +193,15 @@ public data class UnfurledMediaItem(
 )
 
 @Serializable
+public data class DiscordOverflowMenuGroup(
+    val label: Optional<String> = Optional.Missing(),
+    val components: List<DiscordChatComponent>
+)
+
+@Serializable
 public data class DiscordChatComponent(
     override val type: ComponentType,
-    val style: Optional<ButtonStyle> = Optional.Missing(),
+    val style: OptionalInt = OptionalInt.Missing,
     override val label: Optional<String> = Optional.Missing(),
     override val emoji: Optional<DiscordPartialEmoji> = Optional.Missing(),
     @SerialName("custom_id")
@@ -221,6 +240,7 @@ public data class DiscordChatComponent(
     val accentColor: Optional<Color?> = Optional.Missing(),
     val name: Optional<String> = Optional.Missing(),
     val size: OptionalInt = OptionalInt.Missing,
+    val groups: Optional<List<DiscordOverflowMenuGroup>> = Optional.Missing(),
 ) : DiscordComponent()
 
 @Serializable
